@@ -2,7 +2,7 @@
 
 An electronic sub-etha signaling device or electronic thumb for signalling passing spaceships.
 
-Based on the electronic thumb from The Hitchhikers Guide to the Galaxy. 
+Based on the electronic thumb from The Hitchhiker's Guide to the Galaxy. 
 
 A mobile app that connects hitchhikers to passing vehicles that may put up with a hitchhiker for the next leg of their journey.
 
