@@ -2,7 +2,7 @@
 
 ## Stack and layout
 
-- This is an F#/.NET solution targeting `net10.0`.
+- This is an F#/.NET solution targeting `net11.0`.
 - `HitchHike.slnx` contains:
   - `src/HitchHike.Domain`: domain types and validation.
   - `src/HitchHike.Api`: ASP.NET Core HTTP API.
