@@ -12,27 +12,27 @@ type HitchhikerController() =
     [<HttpPost>]
     member this.Write(request: WriteHitchhikerRequest) : IActionResult =
         match
-            Hitchhiker.write
+            Thumb.write
                 request.User
                 request.Location.Latitude
                 request.Location.Longitude
                 request.Timestamp
         with
-        | Ok hitchhiker ->
+        | Ok thumb ->
             let response =
-                { User = Hitchhiker.user hitchhiker
+                { User = Thumb.user thumb
                   Location =
-                    { Latitude = Hitchhiker.latitude hitchhiker
-                      Longitude = Hitchhiker.longitude hitchhiker }
-                  Timestamp = Hitchhiker.timestamp hitchhiker }
+                    { Latitude = Thumb.latitude thumb
+                      Longitude = Thumb.longitude thumb }
+                  Timestamp = Thumb.timestamp thumb }
 
             this.Ok(response) :> IActionResult
         | Error error ->
             let message =
                 match error with
-                | Hitchhiker.MissingUser -> "The user is required."
-                | Hitchhiker.MissingTimestamp -> "The timestamp is required."
-                | Hitchhiker.LatitudeOutOfRange -> "Latitude must be between -90 and 90."
-                | Hitchhiker.LongitudeOutOfRange -> "Longitude must be between -180 and 180."
+                | Thumb.MissingUser -> "The user is required."
+                | Thumb.MissingTimestamp -> "The timestamp is required."
+                | Thumb.LatitudeOutOfRange -> "Latitude must be between -90 and 90."
+                | Thumb.LongitudeOutOfRange -> "Longitude must be between -180 and 180."
 
             this.BadRequest({ Error = message } : ErrorResponse) :> IActionResult

@@ -6,11 +6,11 @@ type private Location =
     { Latitude: decimal
       Longitude: decimal }
 
-type Hitchhiker =
+type Thumb =
     private
-    | Hitchhiker of user: string * location: Location * timestamp: DateTimeOffset
+    | Thumb of user: string * location: Location * timestamp: DateTimeOffset
 
-module Hitchhiker =
+module Thumb =
     type WriteError =
         | MissingUser
         | MissingTimestamp
@@ -34,9 +34,9 @@ module Hitchhiker =
                 { Latitude = truncateCoordinate latitude
                   Longitude = truncateCoordinate longitude }
 
-            Ok(Hitchhiker(user, location, timestamp))
+            Ok(Thumb(user, location, timestamp))
 
-    let user (Hitchhiker(user, _, _)) = user
-    let latitude (Hitchhiker(_, location, _)) = location.Latitude
-    let longitude (Hitchhiker(_, location, _)) = location.Longitude
-    let timestamp (Hitchhiker(_, _, timestamp)) = timestamp
+    let user (Thumb(user, _, _)) = user
+    let latitude (Thumb(_, location, _)) = location.Latitude
+    let longitude (Thumb(_, location, _)) = location.Longitude
+    let timestamp (Thumb(_, _, timestamp)) = timestamp

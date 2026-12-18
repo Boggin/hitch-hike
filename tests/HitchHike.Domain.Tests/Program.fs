@@ -4,29 +4,29 @@ open System
 open Expecto
 open HitchHike.Domain
 
-module HitchhikerTests =
+module ThumbTests =
     [<Tests>]
     let tests =
-        testList "Hitchhiker" [
+        testList "Thumb" [
             testCase "write records identity, location, and timestamp at five decimal places" <| fun _ ->
                 let timestamp = DateTimeOffset(2026, 12, 17, 15, 25, 8, TimeSpan.Zero)
 
-                match Hitchhiker.write "bög" 54.846739M 2.564819M timestamp with
-                | Ok hitchhiker ->
-                    Expect.equal (Hitchhiker.user hitchhiker) "bög" "The identity should be preserved"
-                    Expect.equal (Hitchhiker.latitude hitchhiker) 54.84673M "Latitude should be truncated"
-                    Expect.equal (Hitchhiker.longitude hitchhiker) 2.56481M "Longitude should be truncated"
-                    Expect.equal (Hitchhiker.timestamp hitchhiker) timestamp "The timestamp should be preserved"
+                match Thumb.write "bög" 54.846739M 2.564819M timestamp with
+                | Ok thumb ->
+                    Expect.equal (Thumb.user thumb) "bög" "The identity should be preserved"
+                    Expect.equal (Thumb.latitude thumb) 54.84673M "Latitude should be truncated"
+                    Expect.equal (Thumb.longitude thumb) 2.56481M "Longitude should be truncated"
+                    Expect.equal (Thumb.timestamp thumb) timestamp "The timestamp should be preserved"
                 | Error error ->
-                    failtestf "Expected a valid hitchhiker, got %A" error
+                    failtestf "Expected a valid thumb, got %A" error
 
             testCase "write truncates negative coordinates toward zero" <| fun _ ->
                 let timestamp = DateTimeOffset(2026, 12, 17, 15, 25, 8, TimeSpan.Zero)
 
-                match Hitchhiker.write "boggin" -54.846739M -2.564819M timestamp with
-                | Ok hitchhiker ->
-                    Expect.equal (Hitchhiker.latitude hitchhiker) -54.84673M "Latitude should be truncated toward zero"
-                    Expect.equal (Hitchhiker.longitude hitchhiker) -2.56481M "Longitude should be truncated toward zero"
+                match Thumb.write "boggin" -54.846739M -2.564819M timestamp with
+                | Ok thumb ->
+                    Expect.equal (Thumb.latitude thumb) -54.84673M "Latitude should be truncated toward zero"
+                    Expect.equal (Thumb.longitude thumb) -2.56481M "Longitude should be truncated toward zero"
                 | Error error ->
                     failtestf "Expected valid coordinates, got %A" error
 
@@ -34,31 +34,31 @@ module HitchhikerTests =
                 let timestamp = DateTimeOffset(2026, 12, 17, 15, 25, 8, TimeSpan.Zero)
 
                 Expect.equal
-                    (Hitchhiker.write " " 54.84673M 2.56481M timestamp)
-                    (Error Hitchhiker.MissingUser)
-                    "A hitchhiker must have an identity"
+                    (Thumb.write " " 54.84673M 2.56481M timestamp)
+                    (Error Thumb.MissingUser)
+                    "A thumb must have an identity"
 
             testCase "write rejects out-of-range coordinates" <| fun _ ->
                 let timestamp = DateTimeOffset(2026, 12, 17, 15, 25, 8, TimeSpan.Zero)
 
                 Expect.equal
-                    (Hitchhiker.write "boggin" 90.00001M 2.56481M timestamp)
-                    (Error Hitchhiker.LatitudeOutOfRange)
+                    (Thumb.write "boggin" 90.00001M 2.56481M timestamp)
+                    (Error Thumb.LatitudeOutOfRange)
                     "Latitude must be within WGS84 bounds"
 
                 Expect.equal
-                    (Hitchhiker.write "boggin" 54.84673M 180.00001M timestamp)
-                    (Error Hitchhiker.LongitudeOutOfRange)
+                    (Thumb.write "boggin" 54.84673M 180.00001M timestamp)
+                    (Error Thumb.LongitudeOutOfRange)
                     "Longitude must be within WGS84 bounds"
 
             testCase "write rejects a missing timestamp" <| fun _ ->
                 Expect.equal
-                    (Hitchhiker.write "boggin" 54.84673M 2.56481M DateTimeOffset.MinValue)
-                    (Error Hitchhiker.MissingTimestamp)
+                    (Thumb.write "boggin" 54.84673M 2.56481M DateTimeOffset.MinValue)
+                    (Error Thumb.MissingTimestamp)
                     "The timestamp is required"
         ]
 
 module Program =
     [<EntryPoint>]
     let main args =
-        runTestsWithCLIArgs [] args HitchhikerTests.tests
+        runTestsWithCLIArgs [] args ThumbTests.tests
