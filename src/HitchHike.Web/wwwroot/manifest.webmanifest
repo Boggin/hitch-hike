@@ -1,0 +1,17 @@
+{
+  "name": "hitch-hike",
+  "short_name": "hitch-hike",
+  "description": "A small electronic thumb for the open road.",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#f4f1e8",
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #24231f;
+  background: #f4f1e8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 20rem;
+  line-height: 1.55;
+}
+
+a {
+  color: #165c49;
+  text-underline-offset: 0.18em;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #d47924;
+  outline-offset: 3px;
+}
+
+.home {
+  width: min(42rem, calc(100% - 2.5rem));
+  margin: clamp(4rem, 15vh, 10rem) auto 4rem;
+}
+
+.home h1 {
+  max-width: 13ch;
+  margin: 0.25rem 0 1.25rem;
+  font-size: clamp(2.5rem, 10vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.home > p:not(.eyebrow, .small-note) {
+  max-width: 54ch;
+  font-size: 1.1rem;
+}
+
+.eyebrow,
+.small-note {
+  color: #625e54;
+  font-size: 0.9rem;
+}
+
+.primary-link,
+.thumb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  border: 0;
+  border-radius: 0.3rem;
+  padding: 0.65rem 1rem;
+  background: #165c49;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.app-shell {
+  width: min(72rem, 100%);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.app-header p {
+  margin: 0;
+  color: #625e54;
+  font-size: 0.88rem;
+}
+
+.wordmark {
+  color: inherit;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.role-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  margin: 1.25rem 0 0.75rem;
+  padding: 0.3rem;
+  border: 1px solid #c9c4b8;
+  border-radius: 0.4rem;
+  background: #ebe7dc;
+}
+
+.role-link {
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  color: #38362f;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.role-link.is-selected {
+  background: #fffdf7;
+  box-shadow: 0 1px 3px #24231f20;
+}
+
+#thumb-status {
+  min-height: 1.75rem;
+}
+
+#thumb-status p {
+  margin: 0.5rem 0;
+}
+
+.status-success {
+  color: #165c49;
+}
+
+.status-error {
+  color: #9f332b;
+}
+
+.app-content {
+  display: grid;
+  gap: 1rem;
+}
+
+.map-panel,
+.role-panel {
+  min-width: 0;
+  border: 1px solid #d1ccbf;
+  border-radius: 0.5rem;
+  background: #fffdf7;
+}
+
+.map-panel {
+  overflow: hidden;
+}
+
+.map {
+  width: 100%;
+  height: min(50vh, 26rem);
+  min-height: 18rem;
+  background: #dce5d8;
+}
+
+.map-hint {
+  margin: 0;
+  padding: 0.45rem 0.75rem;
+  color: #625e54;
+  font-size: 0.8rem;
+}
+
+.role-panel {
+  padding: 1rem;
+}
+
+.role-panel h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.role-panel > p {
+  margin: 0.5rem 0 1rem;
+}
+
+.role-panel form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.role-panel label {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.role-panel input:not([type="hidden"]) {
+  width: 100%;
+  min-height: 2.85rem;
+  border: 1px solid #aaa496;
+  border-radius: 0.25rem;
+  padding: 0.55rem 0.7rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.role-panel input[type="checkbox"] {
+  width: auto;
+  min-height: auto;
+  margin: 0 0.4rem 0 0;
+  vertical-align: middle;
+}
+
+.map-panel noscript {
+  display: block;
+  padding: 1rem;
+}
+
+.coordinate-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.coordinate-fields > div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.secondary-button {
+  justify-self: start;
+  min-height: 2.65rem;
+  border: 1px solid #165c49;
+  border-radius: 0.25rem;
+  padding: 0.45rem 0.75rem;
+  background: transparent;
+  color: #165c49;
+  font: inherit;
+  font-weight: 700;
+}
+
+.thumb-button {
+  width: 100%;
+  min-height: 3.5rem;
+  margin-top: 0.2rem;
+  font-size: 1.15rem;
+}
+
+.button-wait {
+  display: none;
+}
+
+[data-publishing] .button-wait {
+  display: inline;
+}
+
+[data-publishing] .thumb-button span:first-child {
+  display: none;
+}
+
+.thumb-button:disabled {
+  opacity: 0.72;
+}
+
+footer {
+  margin: 1.25rem 0;
+  color: #625e54;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+footer p {
+  margin: 0.25rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 52rem) {
+  .app-shell {
+    padding: 1.5rem;
+  }
+
+  .app-content {
+    grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.8fr);
+    align-items: start;
+  }
+
+  .map {
+    height: min(70vh, 42rem);
+    min-height: 28rem;
+  }
+
+  .role-panel {
+    position: sticky;
+    top: 1rem;
+  }
+}

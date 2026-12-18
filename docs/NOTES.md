@@ -69,6 +69,44 @@ possible). Any updates are usually via a web API,
 The remote communications between server and client must be very light to allow
 for frequent areas of poor radio reception.
 
+The `HitchHike.Web` host serves the introduction at `www.hitch-hike.com` and the
+mobile-first application at `app.hitch-hike.com`. For local development, `/`
+serves the app on `localhost`, and `/app` is an explicit app route. The app is
+server-rendered with FSharp.ViewEngine; its ordinary form posts a Thumb through
+the web host to the API configured by `Api__BaseUrl`. Datastar enhances role
+selection and form feedback. Without JavaScript, the role links and manual
+coordinate form still work.
+
+The map uses Leaflet and OpenStreetMap roads. Selecting a point sets the
+coordinates; device location is requested only after the user chooses the
+location button. The app has an installable web manifest and caches its local
+shell assets, but online OSM tiles and live updates require a network.
+
+The web host subscribes to MQTT with the subscriber credentials on the server
+and streams recent Thumbs to driver maps at `/v1/thumbs/events`. It retains the
+latest Thumb per user in memory for up to ten minutes, then expires it; no
+location history is written to disk. The browser never receives MQTT
+credentials. The current app has no user authentication, so the driver feed is
+public to anyone who can reach the app. Hitchhikers must explicitly confirm
+that visibility before sending a Thumb. Do not use real or sensitive locations
+until an access-control model is in place.
+
+For local development, start the broker and API as above, then share the
+subscriber credentials with the web host and set its API base URL:
+
+```powershell
+$env:Mqtt__SubscriberUsername = $env:MqttBroker__SubscriberUsername
+$env:Mqtt__SubscriberPassword = $env:MqttBroker__SubscriberPassword
+$env:Api__BaseUrl = "http://127.0.0.1:5295/"
+dotnet run --project src/HitchHike.Web/HitchHike.Web.fsproj
+```
+
+In deployment, route both `www.hitch-hike.com` and `app.hitch-hike.com` to the
+web host; it selects the homepage or app from the request host. Configure
+`Api__BaseUrl` with the API's internal address and configure `Mqtt__Host`,
+`Mqtt__Port`, `Mqtt__UseTls`, `Mqtt__SubscriberUsername`, and
+`Mqtt__SubscriberPassword` for the broker. Keep subscriber secrets server-side.
+
 ### Location
 
 This should be the only permission the app asks the mobile for. A location can

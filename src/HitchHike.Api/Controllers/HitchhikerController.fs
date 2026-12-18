@@ -16,22 +16,33 @@ type HitchhikerController(publisher: IThumbPublisher, logger: ILogger<Hitchhiker
     [<HttpPost>]
     member this.Write(request: WriteHitchhikerRequest, cancellationToken: CancellationToken) : Task<IActionResult> =
         task {
-            match
-                Thumb.write
-                    request.User
-                    request.Location.Latitude
-                    request.Location.Longitude
-                    request.Timestamp
-            with
-            | Error error ->
-                let message =
-                    match error with
-                    | Thumb.MissingUser -> "The user is required."
-                    | Thumb.MissingTimestamp -> "The timestamp is required."
-                    | Thumb.LatitudeOutOfRange -> "Latitude must be between -90 and 90."
-                    | Thumb.LongitudeOutOfRange -> "Longitude must be between -180 and 180."
+            let result =
+                if obj.ReferenceEquals(box request, null) then
+                    Error "A request body is required."
+                elif obj.ReferenceEquals(box request.Location, null) then
+                    Error "The location is required."
+                else
+                    match
+                        Thumb.write
+                            request.User
+                            request.Location.Latitude
+                            request.Location.Longitude
+                            request.Timestamp
+                    with
+                    | Ok thumb -> Ok thumb
+                    | Error error ->
+                        let message =
+                            match error with
+                            | Thumb.MissingUser -> "The user is required."
+                            | Thumb.MissingTimestamp -> "The timestamp is required."
+                            | Thumb.LatitudeOutOfRange -> "Latitude must be between -90 and 90."
+                            | Thumb.LongitudeOutOfRange -> "Longitude must be between -180 and 180."
 
-                return this.BadRequest({ Error = message } : ErrorResponse) :> IActionResult
+                        Error message
+
+            match result with
+            | Error error ->
+                return this.BadRequest({ Error = error } : ErrorResponse) :> IActionResult
             | Ok thumb ->
                 let! publishResult = publisher.Publish thumb cancellationToken
 

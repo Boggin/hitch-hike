@@ -2,10 +2,12 @@ namespace HitchHike.Api
 
 open System
 
+[<CLIMutable>]
 type LocationRequest =
     { Latitude: decimal
       Longitude: decimal }
 
+[<CLIMutable>]
 type WriteHitchhikerRequest =
     { User: string
       Location: LocationRequest

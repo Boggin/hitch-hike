@@ -179,6 +179,24 @@ module MqttPublishingTests =
                 Expect.equal publisher.PublishCount 0 "Invalid input must not be sent to MQTT"
             }
 
+            testCaseAsync "rejects a missing location without publishing" <| async {
+                let publisher = RecordingThumbPublisher()
+                let controller =
+                    HitchhikerController(publisher, NullLogger<HitchhikerController>.Instance)
+
+                let request: WriteHitchhikerRequest =
+                    { User = "boggin"
+                      Location = Unchecked.defaultof<LocationRequest>
+                      Timestamp = DateTimeOffset(2026, 12, 18, 11, 0, 0, TimeSpan.Zero) }
+
+                let! result =
+                    controller.Write(request, CancellationToken.None)
+                    |> Async.AwaitTask
+
+                Expect.isTrue (result :? BadRequestObjectResult) "A null location should be rejected"
+                Expect.equal publisher.PublishCount 0 "A missing location must not be sent to MQTT"
+            }
+
             testCaseAsync "accepts a broker-acknowledged alert when no subscriber is connected" <| async {
                 let port = findAvailablePort ()
                 use configuration = new ConfigurationManager()
