@@ -97,9 +97,36 @@ on OpenStreetMap Wiki)
 
 | Field     | Type     | Example                   | Notes                    |
 | --------- | -------- | ------------------------- | ------------------------ |
-| location  | decimal  | 54.84673,2.56481          | to 5 d.p., ~1m precision |
+| location  | object   | `{"latitude":54.84673,"longitude":2.56481}` | to 5 d.p., ~1m precision |
 | timestamp | datetime | 2026-12-17T15:25:08+00:00 | ISO 8601 inc. UTC offset |
 | user      | string   | boggin                    | unicode                  |
+
+Thumb alerts are published to the non-retained MQTT topic
+`hitch-hike/v1/thumbs` with QoS 1. The MQTT broker is hosted separately from
+the API; the API publishes only after domain validation succeeds.
+
+For local development, configure separate publisher and subscriber credentials
+before starting `src/HitchHike.MqttBroker`. Only the publisher account can send
+to the Thumb topic; subscriber accounts can only subscribe to that topic.
+
+```powershell
+$env:MqttBroker__PublisherUsername = "local-publisher"
+$env:MqttBroker__PublisherPassword = "local-publisher-password"
+$env:MqttBroker__SubscriberUsername = "local-subscriber"
+$env:MqttBroker__SubscriberPassword = "local-subscriber-password"
+$env:Mqtt__Username = $env:MqttBroker__PublisherUsername
+$env:Mqtt__Password = $env:MqttBroker__PublisherPassword
+```
+
+Start the broker with
+`dotnet run --project src/HitchHike.MqttBroker/HitchHike.MqttBroker.fsproj`,
+then start the API. MQTT clients use the subscriber credentials to subscribe to
+`hitch-hike/v1/thumbs`.
+
+The broker binds to `127.0.0.1:1883` by default. A non-loopback bind requires
+`MqttBroker__UseTls=true`, a PFX at `MqttBroker__CertificatePath`, and optionally
+`MqttBroker__CertificatePassword`. Set the API's `Mqtt__UseTls=true` and its
+`Mqtt__Host` and `Mqtt__Port` to match the TLS broker endpoint.
 
 ### Testing
 

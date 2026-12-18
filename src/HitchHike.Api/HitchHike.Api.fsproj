@@ -6,12 +6,17 @@
 
   <ItemGroup>
     <Compile Include="Contracts.fs" />
+    <Compile Include="MqttThumbPublisher.fs" />
     <Compile Include="Controllers/HitchhikerController.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\HitchHike.Domain\HitchHike.Domain.fsproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MQTTnet" Version="5.2.0.1603" />
   </ItemGroup>
 
 </Project>

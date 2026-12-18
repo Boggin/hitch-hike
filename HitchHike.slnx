@@ -7,8 +7,10 @@
   <Folder Name="/src/">
     <Project Path="src/HitchHike.Api/HitchHike.Api.fsproj" />
     <Project Path="src/HitchHike.Domain/HitchHike.Domain.fsproj" />
+    <Project Path="src/HitchHike.MqttBroker/HitchHike.MqttBroker.fsproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/HitchHike.Domain.Tests/HitchHike.Domain.Tests.fsproj" />
+    <Project Path="tests/HitchHike.Mqtt.Tests/HitchHike.Mqtt.Tests.fsproj" />
   </Folder>
 </Solution>
