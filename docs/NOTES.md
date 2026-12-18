@@ -71,11 +71,11 @@ for frequent areas of poor radio reception.
 
 The `HitchHike.Web` host serves the introduction at `www.hitch-hike.com` and the
 mobile-first application at `app.hitch-hike.com`. For local development, `/`
-serves the app on `localhost`, and `/app` is an explicit app route. The app is
-server-rendered with FSharp.ViewEngine; its ordinary form posts a Thumb through
-the web host to the API configured by `Api__BaseUrl`. Datastar enhances role
-selection and form feedback. Without JavaScript, the role links and manual
-coordinate form still work.
+serves the app on `localhost`, `/app` is an explicit app route, and `/home`
+serves the homepage. The app is server-rendered with FSharp.ViewEngine; its
+ordinary form posts a Thumb through the web host to the API configured by
+`Api__BaseUrl`. Datastar enhances role selection and form feedback. Without
+JavaScript, the role links and manual coordinate form still work.
 
 The map uses Leaflet and OpenStreetMap roads. Selecting a point sets the
 coordinates; device location is requested only after the user chooses the
@@ -87,11 +87,15 @@ and streams recent Thumbs to driver maps at `/v1/thumbs/events`. It retains the
 latest Thumb per user in memory for up to ten minutes, then expires it; no
 location history is written to disk. The browser never receives MQTT
 credentials. The current app has no user authentication, so the driver feed is
-public to anyone who can reach the app. Hitchhikers must explicitly confirm
-that visibility before sending a Thumb. Do not use real or sensitive locations
-until an access-control model is in place.
+public to anyone who can reach the app. Hitchhikers must explicitly confirm that
+visibility before sending a Thumb. Do not use real or sensitive locations until
+an access-control model is in place.
 
-For local development, start the broker and API as above, then share the
+For one-command local startup, run `.\run-local.ps1` from the repository root.
+It builds the solution, starts the broker, API, and web host with local-only
+credentials, and prints the homepage and app URLs. Press Ctrl+C to stop them.
+
+For manual local development, start the broker and API as above, then share the
 subscriber credentials with the web host and set its API base URL:
 
 ```powershell
@@ -133,15 +137,15 @@ on OpenStreetMap Wiki)
 
 #### Location message
 
-| Field     | Type     | Example                   | Notes                    |
-| --------- | -------- | ------------------------- | ------------------------ |
+| Field     | Type     | Example                                     | Notes                    |
+| --------- | -------- | ------------------------------------------- | ------------------------ |
 | location  | object   | `{"latitude":54.84673,"longitude":2.56481}` | to 5 d.p., ~1m precision |
-| timestamp | datetime | 2026-12-17T15:25:08+00:00 | ISO 8601 inc. UTC offset |
-| user      | string   | boggin                    | unicode                  |
+| timestamp | datetime | 2026-12-17T15:25:08+00:00                   | ISO 8601 inc. UTC offset |
+| user      | string   | boggin                                      | unicode                  |
 
-Thumb alerts are published to the non-retained MQTT topic
-`hitch-hike/v1/thumbs` with QoS 1. The MQTT broker is hosted separately from
-the API; the API publishes only after domain validation succeeds.
+Thumb alerts are published to the non-retained MQTT topic `hitch-hike/v1/thumbs`
+with QoS 1. The MQTT broker is hosted separately from the API; the API publishes
+only after domain validation succeeds.
 
 For local development, configure separate publisher and subscriber credentials
 before starting `src/HitchHike.MqttBroker`. Only the publisher account can send
@@ -162,9 +166,9 @@ then start the API. MQTT clients use the subscriber credentials to subscribe to
 `hitch-hike/v1/thumbs`.
 
 The broker binds to `127.0.0.1:1883` by default. A non-loopback bind requires
-`MqttBroker__UseTls=true`, a PFX at `MqttBroker__CertificatePath`, and optionally
-`MqttBroker__CertificatePassword`. Set the API's `Mqtt__UseTls=true` and its
-`Mqtt__Host` and `Mqtt__Port` to match the TLS broker endpoint.
+`MqttBroker__UseTls=true`, a PFX at `MqttBroker__CertificatePath`, and
+optionally `MqttBroker__CertificatePassword`. Set the API's `Mqtt__UseTls=true`
+and its `Mqtt__Host` and `Mqtt__Port` to match the TLS broker endpoint.
 
 ### Testing
 

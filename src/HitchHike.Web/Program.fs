@@ -232,6 +232,16 @@ module Program =
         |> ignore
 
         app.MapGet(
+            "/home",
+            Func<HttpContext, Task>(
+                fun context ->
+                    context.Response.ContentType <- "text/html; charset=utf-8"
+                    context.Response.WriteAsync(Views.homepage ())
+            )
+        )
+        |> ignore
+
+        app.MapGet(
             "/app",
             Func<HttpContext, Task>(
                 fun context ->
